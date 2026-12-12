@@ -390,7 +390,7 @@ public partial class Configuraciones : Form
         {
             MostrarConectando("Guardando configuración...");
 
-            dynamic jsonObj;
+            JObject jsonObj;
             if (File.Exists(ConfigManager.FullPath))
             {
                 string jsonBase64 = File.ReadAllText(ConfigManager.FullPath);
@@ -402,34 +402,34 @@ public partial class Configuraciones : Form
                 jsonObj = new JObject();
             }
 
-            jsonObj.RutaRespaldo = rutaRespaldos;
-            jsonObj.Password = passwordArchivos;
-            jsonObj.PasswordConfirm = passwordArchivosConfirm;
-            jsonObj.CorreoFTP = correoFTP;
-            jsonObj.PasswordFTP = passwordFTP;
-            jsonObj.HoraRespaldo = horaRespaldo;
-            jsonObj.AliasGlobal = aliasGlobal;
-            jsonObj.CorreoNotificaciones = correoNotificaciones;
+            jsonObj["RutaRespaldo"] = rutaRespaldos;
+            jsonObj["Password"] = passwordArchivos;
+            jsonObj["PasswordConfirm"] = passwordArchivosConfirm;
+            jsonObj["CorreoFTP"] = correoFTP;
+            jsonObj["PasswordFTP"] = passwordFTP;
+            jsonObj["HoraRespaldo"] = horaRespaldo;
+            jsonObj["AliasGlobal"] = aliasGlobal;
+            jsonObj["CorreoNotificaciones"] = correoNotificaciones;
 
-            jsonObj.RespaldarSQL = respaldarSQL ? "SI" : "NO";
-            jsonObj.RespaldarFireBird = respaldarFireBird ? "SI" : "NO";
-            jsonObj.RespaldarNube = respaldarNube ? "SI" : "NO";
-            jsonObj.BDComprimidas = bdComprimidas ? "SI" : "NO";
-            jsonObj.UsarRazonSocial = usarRazonSocial ? "SI" : "NO";
-            jsonObj.IniciarConWindows = chkIniciarConWindows.Checked ? "SI" : "NO";
+            jsonObj["RespaldarSQL"] = respaldarSQL ? "SI" : "NO";
+            jsonObj["RespaldarFireBird"] = respaldarFireBird ? "SI" : "NO";
+            jsonObj["RespaldarNube"] = respaldarNube ? "SI" : "NO";
+            jsonObj["BDComprimidas"] = bdComprimidas ? "SI" : "NO";
+            jsonObj["UsarRazonSocial"] = usarRazonSocial ? "SI" : "NO";
+            jsonObj["IniciarConWindows"] = chkIniciarConWindows.Checked ? "SI" : "NO";
 
-            jsonObj.listaRutaFireBird = JToken.FromObject(listaRutasJSON);
-            jsonObj.listaInstanciasSQL = JToken.FromObject(listaInstanciasJSON);
+            jsonObj["listaRutaFireBird"] = JToken.FromObject(listaRutasJSON);
+            jsonObj["listaInstanciasSQL"] = JToken.FromObject(listaInstanciasJSON);
 
            
-            jsonObj.NombreEmpresa = nombreEmpresa;
-            jsonObj.BorrarRespaldo = borrarRespaldo;
-            jsonObj.DiasRespaldo = diasRespaldo;
-            jsonObj.NumeroRespaldos = numeroRespaldos;
-            jsonObj.CorreoReceptorCliente = correoReceptorCliente;
-            jsonObj.FechaInicioLicencia = fechaInicioLic;
-            jsonObj.FechaFinLicencia = fechaFinLic;
-            jsonObj.LicenciaVencida = licenciaVencida;
+            jsonObj["NombreEmpresa"] = nombreEmpresa;
+            jsonObj["BorrarRespaldo"] = borrarRespaldo;
+            jsonObj["DiasRespaldo"] = diasRespaldo;
+            jsonObj["NumeroRespaldos"] = numeroRespaldos;
+            jsonObj["CorreoReceptorCliente"] = correoReceptorCliente;
+            jsonObj["FechaInicioLicencia"] = fechaInicioLic;
+            jsonObj["FechaFinLicencia"] = fechaFinLic;
+            jsonObj["LicenciaVencida"] = licenciaVencida;
 
             ConfigManager.Save(jsonObj);
 
