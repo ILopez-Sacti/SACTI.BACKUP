@@ -64,11 +64,9 @@ copy /Y C:\SACTI\SactiBackup-Build\obf\SACTIBACKUP.dll C:\SACTI\SactiBackup-Buil
 - Formularios conservan su nombre original; lógica renombrada.
 - El instalador compila y es un PE válido (producto "SACTI Backup", versión 2026.11.23).
 
-## PENDIENTE antes de subir al portal (IMPORTANTE)
-1. **Probar la instalación en una máquina/VM de prueba limpia** (no se probó en runtime en la máquina de build):
-   - Ejecutar el setup como admin → confirmar que instala, crea la tarea y **abre la ventana de DevExpress sin error**.
-   - Configurar una empresa de prueba y correr `ForzarRespaldoAhora.bat`; revisar correo y `backup.log`.
-   - Probar una corrida con la instancia SQL apagada → debe llegar correo de ERROR y la nube NO debe tocarse.
-   - Desinstalar → confirmar que se borra la tarea.
-2. **Firmar el .exe** (Authenticode) para que SmartScreen/antivirus no lo bloqueen en los clientes. Sin firma, Windows mostrará "Editor desconocido".
-3. **Quitar la contraseña del correo hardcodeada** en `BackupRunner.cs` (viaja dentro del .exe).
+## Pendientes
+- **Firmar el .exe (Authenticode)** — NO urgente, pospuesto (decisión 2026-12-14). Sin firma, Windows muestra
+  "Editor desconocido" y algún antivirus puede bloquearlo. Requiere certificado de firma de código a nombre de SACTI
+  (OV de una CA con firma en la nube, o Azure Trusted Signing si califica México). Cuando exista: agregar a
+  `build.ps1` la firma con `signtool` + timestamp de `SACTIBACKUP.exe` (después de ofuscar) y del setup
+  (directiva `SignTool` de Inno), y validar ambas firmas antes de publicar.
