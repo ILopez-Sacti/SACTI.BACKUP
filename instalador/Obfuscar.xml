@@ -1,0 +1,49 @@
+<?xml version='1.0'?>
+<!--
+  Ofuscacion de SACTI-BACKUP (renombrado seguro).
+  Ofusca la logica de negocio (Infrastructure/Domain/Entidades) y DEJA INTACTOS
+  los formularios y recursos: WinForms + DevExpress resuelven por nombre via reflexion
+  y renombrarlos rompe el disenador y los .resx.
+-->
+<Obfuscator>
+  <Var name="InPath" value="C:\SACTI\SactiBackup-Build\app" />
+  <Var name="OutPath" value="C:\SACTI\SactiBackup-Build\obf" />
+
+  <!-- Renombra tambien la API publica: las clases de logica son 'public static'. -->
+  <Var name="KeepPublicApi" value="false" />
+  <Var name="HidePrivateApi" value="true" />
+
+  <Var name="RenameProperties" value="true" />
+  <Var name="RenameEvents" value="true" />
+  <Var name="RenameFields" value="true" />
+  <Var name="ReuseNames" value="true" />
+  <Var name="UseUnicodeNames" value="false" />
+
+  <!-- Sin cifrado de cadenas ni control-flow: maxima compatibilidad con DevExpress. -->
+  <Var name="HideStrings" value="false" />
+  <Var name="OptimizeMethods" value="true" />
+  <Var name="SuppressIldasm" value="true" />
+
+  <AssemblySearchPath path="C:\SACTI\SactiBackup-Build\app" />
+
+  <Module file="$(InPath)\SACTIBACKUP.dll">
+    <!-- Punto de entrada: no tocar. -->
+    <SkipType name="SACTIBACKUP.Program" skipMethods="true" skipFields="true" skipProperties="true" skipEvents="true" />
+
+    <!-- Formularios (WinForms/DevExpress): se excluyen por completo. -->
+    <SkipType name="SACTIBACKUP.VistaPrincipal" skipMethods="true" skipFields="true" skipProperties="true" skipEvents="true" />
+    <SkipType name="SACTIBACKUP.Configuraciones" skipMethods="true" skipFields="true" skipProperties="true" skipEvents="true" />
+    <SkipType name="SACTIBACKUP.PwdConfirm" skipMethods="true" skipFields="true" skipProperties="true" skipEvents="true" />
+
+    <!-- Recursos y settings generados: se referencian por nombre. -->
+    <SkipNamespace name="SACTIBACKUP.Properties" />
+
+    <!-- Entidades DTO: se (de)serializan con System.Text.Json POR NOMBRE de propiedad.
+         Renombrar sus propiedades rompe la lectura/escritura de SactiBackup.json
+         (colision de nombres case-insensitive). SkipNamespace no basta en esta version
+         de Obfuscar; se excluyen por tipo. -->
+    <SkipType name="SACTIBACKUP.Entidades.Backup" skipMethods="true" skipFields="true" skipProperties="true" skipEvents="true" />
+    <SkipType name="SACTIBACKUP.Entidades.RutaFireBirdBD" skipMethods="true" skipFields="true" skipProperties="true" skipEvents="true" />
+    <SkipType name="SACTIBACKUP.Entidades.InstanciasSQL" skipMethods="true" skipFields="true" skipProperties="true" skipEvents="true" />
+  </Module>
+</Obfuscator>
